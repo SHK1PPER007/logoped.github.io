@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Миссия Мстителей: Логопедический тренажер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        :root {
+            --primary: #e62429;
+            --secondary: #1a2a6c;
+            --accent: #ffd700;
+            --dark: #151515;
+            --light: #f4f4f4;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--secondary), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+            text-shadow: 3px 3px 0 var(--primary);
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        .mission-text {
+            font-size: 1.1rem;
+            background: rgba(230, 36, 41, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .task-container {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--primary);
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .task-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+        
+        .level-indicator {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .level-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #555;
+        }
+        
+        .level-dot.active {
+            background-color: var(--accent);
+        }
+        
+        .task-description {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            text-align: center;
+            padding: 15px;
+            background: rgba(26, 42, 108, 0.3);
+            border-radius: 10px;
+        }
+        
+        .task-content {
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .images-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .image-card {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border-radius: 12px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .image-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 16px rgba(255, 215, 0, 0.2);
+        }
+        
+        .image-card.selected {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+            transform: scale(1.05);
+        }
+        
+        .image-card.wrong {
+            border-color: #F44336;
+            background: rgba(244, 67, 54, 0.1);
+            animation: shake 0.5s;
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .image-card p {
+            font-size: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .heroes-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .hero-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            width: 120px;
+            transition: all 0.3s ease;
+        }
+        
+        .hero-card.active {
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        .hero-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        
+        .animation-area {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            height: 500px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent);
+        }
+        
+        .city-background {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, #333, #555);
+            z-index: 1;
+        }
+        
+        .building {
+            position: absolute;
+            bottom: 0;
+            width: 80px;
+            background: linear-gradient(to top, #444, #666);
+            z-index: 2;
+        }
+        
+        .building:nth-child(1) {
+            height: 150px;
+            left: 10%;
+        }
+        
+        .building:nth-child(2) {
+            height: 200px;
+            left: 30%;
+        }
+        
+        .building:nth-child(3) {
+            height: 120px;
+            right: 30%;
+        }
+        
+        .building:nth-child(4) {
+            height: 180px;
+            right: 10%;
+        }
+        
+        .character {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 150px;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+        
+        .character img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 0 #8a0f0f;
+        }
+        
+        button:hover {
+            background: #ff4d53;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 #8a0f0f;
+        }
+        
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 3px 0 #8a0f0f;
+        }
+        
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 0 #444;
+        }
+        
+        button:disabled:hover {
+            transform: none;
+            box-shadow: 0 4px 0 #444;
+        }
+        
+        .result {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            min-height: 40px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .success {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .error {
+            background: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+            border: 2px solid #F44336;
+        }
+        
+        .progress-container {
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid var(--primary);
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background: #333;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 12px;
+        }
+        
+        .reward-message {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 15px;
+            border: 2px solid var(--accent);
+            display: none;
+        }
+        
+        .reward-title {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .reward-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid var(--accent);
+            animation: rotate 3s linear infinite;
+        }
+        
+        .reward-image i {
+            font-size: 80px;
+            color: var(--accent);
+        }
+        
+        /* Анимации */
+        @keyframes flip {
+            0% {
+                transform: translateX(-50%) rotateY(0);
+                bottom: 50px;
+            }
+            25% {
+                transform: translateX(-50%) rotateY(180deg) translateY(-80px);
+                bottom: 130px;
+            }
+            50% {
+                transform: translateX(-50%) rotateY(360deg) translateY(-150px);
+                bottom: 200px;
+            }
+            75% {
+                transform: translateX(-50%) rotateY(540deg) translateY(-80px);
+                bottom: 130px;
+            }
+            100% {
+                transform: translateX(-50%) rotateY(720deg);
+                bottom: 50px;
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .flip-animation {
+            animation: flip 1.8s ease-in-out;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .game-area {
+                flex-direction: column;
+            }
+            
+            .task-container, .animation-area {
+                width: 100%;
+            }
+            
+            .animation-area {
+                height: 300px;
+            }
+            
+            .images-container {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+            
+            .image-card img {
+                height: 70px;
+            }
+            
+            .heroes-container {
+                gap: 10px;
+            }
+            
+            .hero-card {
+                width: 100px;
+                padding: 10px;
+            }
+            
+            .hero-card img {
+                width: 60px;
+                height: 60px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .task-title {
+                font-size: 1.5rem;
+            }
+            
+            .task-description {
+                font-size: 1.1rem;
+            }
+            
+            .images-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 90%;
+                justify-content: center;
+            }
+            
+            .mission-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> Миссия Мстителей</h1>
+            <p class="subtitle">Логопедический тренажер для звуков Р и Л</p>
+            <div class="mission-text">
+                <p>Помоги Мстителям победить злодея Таноса, правильно выполняя логопедические задания! Собери все камни бесконечности и спаси вселенную!</p>
+            </div>
+        </header>
+        
+        <div class="game-area">
+            <div class="task-container">
+                <div class="task-header">
+                    <h2 class="task-title">Задание 1</h2>
+                    <div class="level-indicator">
+                        <div class="level-dot active"></div>
+                        <div class="level-dot"></div>
+                        <div class="level-dot"></div>
+                        <div class="level-dot"></div>
+                        <div class="level-dot"></div>
+                        <div class="level-dot"></div>
+                        <div class="level-dot"></div>
+                        <div class="level-dot"></div>
+                        <div class="level-dot"></div>
+                        <div class="level-dot"></div>
+                    </div>
+                </div>
+                
+                <div class="task-description" id="task-description">
+                    Выбери все картинки, в названии которых есть звук "Р"
+                </div>
+                
+                <div class="task-content" id="task-content">
+                    <div class="images-container" id="images-container">
+                        <!-- Картинки будут добавлены через JS -->
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="check-btn">
+                        <i class="fas fa-check-circle"></i> Проверить
+                    </button>
+                    <button id="next-btn" disabled>
+                        <i class="fas fa-arrow-right"></i> Следующее задание
+                    </button>
+                </div>
+                
+                <div class="result" id="result"></div>
+            </div>
+            
+            <div class="animation-area">
+                <div class="city-background"></div>
+                <div class="building"></div>
+                <div class="building"></div>
+                <div class="building"></div>
+                <div class="building"></div>
+                
+                <div class="character" id="character">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNlNjI0MjkiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjMDAwIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiMwMDAiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzAwMCIvPjwvc3ZnPg==" alt="Человек-паук">
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-text">
+                <span>Прогресс миссии:</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+        
+        <div class="reward-message" id="reward-message">
+            <h2 class="reward-title">Поздравляем! Миссия выполнена!</h2>
+            <div class="reward-image">
+                <i class="fas fa-gem"></i>
+            </div>
+            <p>Ты помог Мстителям победить Таноса и спасти вселенную!<br>В награду ты получаешь этот уникальный камень бесконечности!</p>
+            <button id="restart-btn" style="margin-top: 20px;">
+                <i class="fas fa-redo"></i> Начать заново
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Элементы DOM
+            const taskDescription = document.getElementById('task-description');
+            const taskContent = document.getElementById('task-content');
+            const imagesContainer = document.getElementById('images-container');
+            const character = document.getElementById('character');
+            const checkBtn = document.getElementById('check-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const result = document.getElementById('result');
+            const levelDots = document.querySelectorAll('.level-dot');
+            const progressFill = document.getElementById('progress-fill');
+            const progressPercent = document.getElementById('progress-percent');
+            const rewardMessage = document.getElementById('reward-message');
+            
+            // Данные для заданий
+            const missions = [
+                {
+                    type: 'select',
+                    description: 'Выбери все картинки, в названии которых есть звук "Р"',
+                    hero: 'spiderman',
+                    images: [
+                        { name: 'Ракета', word: 'ракета', hasSound: true },
+                        { name: 'Тигр', word: 'тигр', hasSound: true },
+                        { name: 'Лодка', word: 'лодка', hasSound: false },
+                        { name: 'Робот', word: 'робот', hasSound: true },
+                        { name: 'Лампа', word: 'лампа', hasSound: false },
+                        { name: 'Гроза', word: 'гроза', hasSound: true }
+                    ]
+                },
+                {
+                    type: 'select',
+                    description: 'Выбери все картинки, в названии которых есть звук "Л"',
+                    hero: 'ironman',
+                    images: [
+                        { name: 'Лук', word: 'лук', hasSound: true },
+                        { name: 'Стол', word: 'стол', hasSound: true },
+                        { name: 'Рука', word: 'рука', hasSound: false },
+                        { name: 'Лампа', word: 'лампа', hasSound: true },
+                        { name: 'Роза', word: 'роза', hasSound: false },
+                        { name: 'Лодка', word: 'лодка', hasSound: true }
+                    ]
+                },
+                {
+                    type: 'match',
+                    description: 'Соедини картинки со звуками Р и Л',
+                    hero: 'thor',
+                    images: [
+                        { name: 'Роза', word: 'роза', sound: 'Р' },
+                        { name: 'Лодка', word: 'лодка', sound: 'Л' },
+                        { name: 'Рак', word: 'рак', sound: 'Р' },
+                        { name: 'Лук', word: 'лук', sound: 'Л' }
+                    ]
+                },
+                {
+                    type: 'odd',
+                    description: 'Найди лишнюю картинку (без звука Р)',
+                    hero: 'captain-america',
+                    images: [
+                        { name: 'Робот', word: 'робот', isOdd: false },
+                        { name: 'Ракета', word: 'ракета', isOdd: false },
+                        { name: 'Лампа', word: 'лампа', isOdd: true },
+                        { name: 'Тигр', word: 'тигр', isOdd: false }
+                    ]
+                },
+                {
+                    type: 'select',
+                    description: 'Выбери все картинки, в названии которых есть звук "Р"',
+                    hero: 'hulk',
+                    images: [
+                        { name: 'Гроза', word: 'гроза', hasSound: true },
+                        { name: 'Краб', word: 'краб', hasSound: true },
+                        { name: 'Лиса', word: 'лиса', hasSound: false },
+                        { name: 'Трамвай', word: 'трамвай', hasSound: true },
+                        { name: 'Луна', word: 'луна', hasSound: false },
+                        { name: 'Дракон', word: 'дракон', hasSound: true }
+                    ]
+                },
+                {
+                    type: 'select',
+                    description: 'Выбери все картинки, в названии которых есть звук "Л"',
+                    hero: 'black-widow',
+                    images: [
+                        { name: 'Лев', word: 'лев', hasSound: true },
+                        { name: 'Слон', word: 'слон', hasSound: true },
+                        { name: 'Рыба', word: 'рыба', hasSound: false },
+                        { name: 'Ласточка', word: 'ласточка', hasSound: true },
+                        { name: 'Роза', word: 'роза', hasSound: false },
+                        { name: 'Платье', word: 'платье', hasSound: true }
+                    ]
+                },
+                {
+                    type: 'odd',
+                    description: 'Найди лишнюю картинку (без звука Л)',
+                    hero: 'hawkeye',
+                    images: [
+                        { name: 'Лодка', word: 'лодка', isOdd: false },
+                        { name: 'Лампа', word: 'лампа', isOdd: false },
+                        { name: 'Рука', word: 'рука', isOdd: true },
+                        { name: 'Лук', word: 'лук', isOdd: false }
+                    ]
+                },
+                {
+                    type: 'match',
+                    description: 'Соедини картинки со звуками Р и Л',
+                    hero: 'captain-marvel',
+                    images: [
+                        { name: 'Груша', word: 'груша', sound: 'Р' },
+                        { name: 'Лиса', word: 'лиса', sound: 'Л' },
+                        { name: 'Крот', word: 'крот', sound: 'Р' },
+                        { name: 'Луна', word: 'луна', sound: 'Л' }
+                    ]
+                },
+                {
+                    type: 'select',
+                    description: 'Выбери все картинки, в названии которых есть звук "Р"',
+                    hero: 'black-panther',
+                    images: [
+                        { name: 'Краб', word: 'краб', hasSound: true },
+                        { name: 'Трамвай', word: 'трамвай', hasSound: true },
+                        { name: 'Лужа', word: 'лужа', hasSound: false },
+                        { name: 'Дракон', word: 'дракон', hasSound: true },
+                        { name: 'Ладья', word: 'ладья', hasSound: false },
+                        { name: 'Гроза', word: 'гроза', hasSound: true }
+                    ]
+                },
+                {
+                    type: 'select',
+                    description: 'Выбери все картинки, в названии которых есть звук "Л"',
+                    hero: 'doctor-strange',
+                    images: [
+                        { name: 'Лев', word: 'лев', hasSound: true },
+                        { name: 'Слон', word: 'слон', hasSound: true },
+                        { name: 'Рыцарь', word: 'рыцарь', hasSound: false },
+                        { name: 'Ласточка', word: 'ласточка', hasSound: true },
+                        { name: 'Ракета', word: 'ракета', hasSound: false },
+                        { name: 'Платье', word: 'платье', hasSound: true }
+                    ]
+                }
+            ];
+            
+            // Герои и их изображения
+            const heroes = {
+                'spiderman': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNlNjI0MjkiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjMDAwIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiMwMDAiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzAwMCIvPjwvc3ZnPg==',
+                'ironman': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNlNjI0MjkiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==',
+                'thor': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMwMDcyYTYiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==',
+                'captain-america': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMxYTI0NmMiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==',
+                'hulk': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMwMzgwM2UiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==',
+                'black-widow': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMwMDAwMDAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iI2ZmMDBmZiIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZmYwMGZmIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmZjAwZmYiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmMDBmZiIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmMDBmZiIvPjwvc3ZnPg==',
+                'hawkeye': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiM3OTU1NDgiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==',
+                'captain-marvel': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmZmZmMDAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iIzAwMDAwMCIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjMDAwMDAwIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiMwMDAwMDAiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMDAwMCIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzAwMDAwMCIvPjwvc3ZnPg==',
+                'black-panther': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMwMDAwMDAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iIzc5NTU0OCIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjNzk1NTQ4Ii8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiM3OTU1NDgiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzc5NTU0OCIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzc5NTU0OCIvPjwvc3ZnPg==',
+                'doctor-strange': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTUwIj48cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmZmZmMDAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iIzAwMDAwMCIvPjxyZWN0IHg9IjU1IiB5PSI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjMDAwMDAwIi8+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIGZpbGw9IiMwMDAwMDAiLz48cmVjdCB4PSI5MCIgeT0iNTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzAwMDAwMCIvPjxyZWN0IHg9IjMwIiB5PSIxMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzAwMDAwMCIvPjwvc3ZnPg=='
+            };
+            
+            let currentMission = 0;
+            let selectedImages = [];
+            let score = 0;
+            
+            // Инициализация игры
+            function initGame() {
+                loadMission(currentMission);
+                updateProgress();
+            }
+            
+            // Загрузка задания
+            function loadMission(missionIndex) {
+                const mission = missions[missionIndex];
+                taskDescription.textContent = mission.description;
+                taskContent.innerHTML = '';
+                selectedImages = [];
+                
+                // Устанавливаем героя
+                character.innerHTML = `<img src="${heroes[mission.hero]}" alt="${mission.hero}">`;
+                
+                // Создаем контент в зависимости от типа задания
+                if (mission.type === 'select') {
+                    createSelectMission(mission);
+                } else if (mission.type === 'match') {
+                    createMatchMission(mission);
+                } else if (mission.type === 'odd') {
+                    createOddMission(mission);
+                }
+                
+                result.textContent = '';
+                result.className = 'result';
+                checkBtn.disabled = false;
+                nextBtn.disabled = true;
+                character.classList.remove('flip-animation');
+                
+                updateLevelIndicator(missionIndex);
+            }
+            
+            // Создание задания на выбор
+            function createSelectMission(mission) {
+                const container = document.createElement('div');
+                container.className = 'images-container';
+                
+                mission.images.forEach((image, index) => {
+                    const imageCard = document.createElement('div');
+                    imageCard.className = 'image-card';
+                    imageCard.dataset.index = index;
+                    imageCard.dataset.hasSound = image.hasSound;
+                    
+                    // Создаем SVG иконку
+                    const svgIcon = createSvgIcon(image.name, image.word);
+                    
+                    imageCard.innerHTML = `
+                        ${svgIcon}
+                        <p>${image.name}</p>
+                    `;
+                    
+                    imageCard.addEventListener('click', () => toggleImageSelection(imageCard, index));
+                    container.appendChild(imageCard);
+                });
+                
+                taskContent.appendChild(container);
+            }
+            
+            // Создание задания на соединение
+            function createMatchMission(mission) {
+                const instructions = document.createElement('p');
+                instructions.textContent = 'Перетащи картинку к нужному звуку';
+                instructions.style.textAlign = 'center';
+                instructions.style.marginBottom = '20px';
+                instructions.style.fontSize = '1.2rem';
+                taskContent.appendChild(instructions);
+                
+                const matchContainer = document.createElement('div');
+                matchContainer.style.display = 'flex';
+                matchContainer.style.flexWrap = 'wrap';
+                matchContainer.style.justifyContent = 'space-around';
+                matchContainer.style.gap = '20px';
+                
+                // Контейнер для звуков
+                const soundsContainer = document.createElement('div');
+                soundsContainer.style.display = 'flex';
+                soundsContainer.style.flexDirection = 'column';
+                soundsContainer.style.gap = '20px';
+                soundsContainer.style.minWidth = '150px';
+                
+                const soundR = document.createElement('div');
+                soundR.className = 'sound-box';
+                soundR.innerHTML = '<div class="image-card" style="cursor: default; background: rgba(230, 36, 41, 0.3);"><p style="font-size: 2rem;">Р</p></div>';
+                soundR.dataset.sound = 'Р';
+                
+                const soundL = document.createElement('div');
+                soundL.className = 'sound-box';
+                soundL.innerHTML = '<div class="image-card" style="cursor: default; background: rgba(26, 42, 108, 0.3);"><p style="font-size: 2rem;">Л</p></div>';
+                soundL.dataset.sound = 'Л';
+                
+                soundsContainer.appendChild(soundR);
+                soundsContainer.appendChild(soundL);
+                
+                // Контейнер для картинок
+                const imagesMatchContainer = document.createElement('div');
+                imagesMatchContainer.className = 'images-container';
+                
+                mission.images.forEach((image, index) => {
+                    const imageCard = document.createElement('div');
+                    imageCard.className = 'image-card draggable';
+                    imageCard.draggable = true;
+                    imageCard.dataset.index = index;
+                    imageCard.dataset.sound = image.sound;
+                    
+                    const svgIcon = createSvgIcon(image.name, image.word);
+                    
+                    imageCard.innerHTML = `
+                        ${svgIcon}
+                        <p>${image.name}</p>
+                    `;
+                    
+                    imageCard.addEventListener('dragstart', handleDragStart);
+                    imagesMatchContainer.appendChild(imageCard);
+                });
+                
+                // Добавляем обработчики для зон сброса
+                soundR.addEventListener('dragover', handleDragOver);
+                soundR.addEventListener('drop', handleDrop);
+                soundL.addEventListener('dragover', handleDragOver);
+                soundL.addEventListener('drop', handleDrop);
+                
+                matchContainer.appendChild(soundsContainer);
+                matchContainer.appendChild(imagesMatchContainer);
+                taskContent.appendChild(matchContainer);
+                
+                // Сохраняем выбранные пары для проверки
+                window.droppedPairs = {};
+            }
+            
+            // Создание задания "найди лишнее"
+            function createOddMission(mission) {
+                const container = document.createElement('div');
+                container.className = 'images-container';
+                
+                mission.images.forEach((image, index) => {
+                    const imageCard = document.createElement('div');
+                    imageCard.className = 'image-card';
+                    imageCard.dataset.index = index;
+                    imageCard.dataset.isOdd = image.isOdd;
+                    
+                    const svgIcon = createSvgIcon(image.name, image.word);
+                    
+                    imageCard.innerHTML = `
+                        ${svgIcon}
+                        <p>${image.name}</p>
+                    `;
+                    
+                    imageCard.addEventListener('click', () => {
+                        // Снимаем выделение со всех карточек
+                        document.querySelectorAll('.image-card').forEach(card => {
+                            card.classList.remove('selected');
+                        });
+                        
+                        // Выделяем только выбранную
+                        imageCard.classList.add('selected');
+                        selectedImages = [index];
+                    });
+                    
+                    container.appendChild(imageCard);
+                });
+                
+                taskContent.appendChild(container);
+            }
+            
+            // Создание SVG иконки
+            function createSvgIcon(name, word) {
+                const firstLetter = name.charAt(0).toUpperCase();
+                const color = getColorForLetter(firstLetter);
+                
+                return `
+                    <svg width="100" height="100" viewBox="0 0 100 100">
+                        <rect x="10" y="10" width="80" height="80" rx="15" fill="${color}" />
+                        <text x="50" y="60" text-anchor="middle" fill="white" font-size="30" font-weight="bold">${firstLetter}</text>
+                    </svg>
+                `;
+            }
+            
+            // Получение цвета для буквы
+            function getColorForLetter(letter) {
+                const colors = {
+                    'Р': '#e62429', 'Л': '#1a2a6c', 'Т': '#4CAF50', 
+                    'Г': '#FF9800', 'К': '#9C27B0', 'Д': '#795548',
+                    'С': '#607D8B', 'П': '#009688', 'Л': '#3F51B5'
+                };
+                
+                return colors[letter] || '#666';
+            }
+            
+            // Переключение выбора картинки
+            function toggleImageSelection(card, index) {
+                if (card.classList.contains('selected')) {
+                    card.classList.remove('selected');
+                    selectedImages = selectedImages.filter(i => i !== index);
+                } else {
+                    card.classList.add('selected');
+                    selectedImages.push(index);
+                }
+            }
+            
+            // Функции для перетаскивания
+            function handleDragStart(e) {
+                e.dataTransfer.setData('text/plain', e.target.dataset.index);
+                e.target.classList.add('dragging');
+            }
+            
+            function handleDragOver(e) {
+                e.preventDefault();
+            }
+            
+            function handleDrop(e) {
+                e.preventDefault();
+                const index = e.dataTransfer.getData('text/plain');
+                const sound = e.currentTarget.dataset.sound;
+                const draggedElement = document.querySelector(`.draggable[data-index="${index}"]`);
+                
+                if (draggedElement) {
+                    // Проверяем, правильный ли звук
+                    if (draggedElement.dataset.sound === sound) {
+                        draggedElement.style.opacity = '0.5';
+                        draggedElement.draggable = false;
+                        window.droppedPairs[index] = sound;
+                    } else {
+                        draggedElement.classList.add('wrong');
+                        setTimeout(() => {
+                            draggedElement.classList.remove('wrong');
+                        }, 1000);
+                    }
+                }
+            }
+            
+            // Проверка ответа
+            function checkAnswer() {
+                const mission = missions[currentMission];
+                let correct = false;
+                
+                if (mission.type === 'select') {
+                    correct = checkSelectAnswer(mission);
+                } else if (mission.type === 'match') {
+                    correct = checkMatchAnswer(mission);
+                } else if (mission.type === 'odd') {
+                    correct = checkOddAnswer(mission);
+                }
+                
+                if (correct) {
+                    result.textContent = 'Правильно! Мститель выполняет трюк!';
+                    result.className = 'result success';
+                    character.classList.add('flip-animation');
+                    checkBtn.disabled = true;
+                    nextBtn.disabled = false;
+                    score++;
+                    
+                    // Воспроизводим звук успеха
+                    playSuccessSound();
+                    
+                    // Если это последнее задание, меняем текст кнопки
+                    if (currentMission === missions.length - 1) {
+                        nextBtn.innerHTML = '<i class="fas fa-trophy"></i> Завершить миссию';
+                    }
+                    
+                    updateProgress();
+                } else {
+                    result.textContent = 'Попробуй еще раз!';
+                    result.className = 'result error';
+                    
+                    // Воспроизводим звук ошибки
+                    playErrorSound();
+                }
+            }
+            
+            // Проверка ответа для задания на выбор
+            function checkSelectAnswer(mission) {
+                let correct = true;
+                
+                mission.images.forEach((image, index) => {
+                    const shouldBeSelected = image.hasSound;
+                    const isSelected = selectedImages.includes(index);
+                    
+                    if (shouldBeSelected !== isSelected) {
+                        correct = false;
+                    }
+                });
+                
+                return correct;
+            }
+            
+            // Проверка ответа для задания на соединение
+            function checkMatchAnswer(mission) {
+                // Проверяем, все ли картинки правильно соединены
+                for (let i = 0; i < mission.images.length; i++) {
+                    if (window.droppedPairs[i] !== mission.images[i].sound) {
+                        return false;
+                    }
+                }
+                
+                return Object.keys(window.droppedPairs).length === mission.images.length;
+            }
+            
+            // Проверка ответа для задания "найди лишнее"
+            function checkOddAnswer(mission) {
+                if (selectedImages.length !== 1) return false;
+                
+                const selectedIndex = selectedImages[0];
+                return mission.images[selectedIndex].isOdd;
+            }
+            
+            // Переход к следующему заданию
+            function nextMission() {
+                if (currentMission < missions.length - 1) {
+                    currentMission++;
+                    loadMission(currentMission);
+                } else {
+                    // Если прошли все задания, показываем награду
+                    showReward();
+                }
+            }
+            
+            // Показать награду
+            function showReward() {
+                document.querySelector('.game-area').style.display = 'none';
+                document.querySelector('.progress-container').style.display = 'none';
+                rewardMessage.style.display = 'block';
+                
+                // Воспроизводим победную музыку
+                playVictorySound();
+            }
+            
+            // Начать заново
+            function restartGame() {
+                currentMission = 0;
+                score = 0;
+                document.querySelector('.game-area').style.display = 'flex';
+                document.querySelector('.progress-container').style.display = 'block';
+                rewardMessage.style.display = 'none';
+                initGame();
+            }
+            
+            // Обновить индикатор уровня
+            function updateLevelIndicator(missionIndex) {
+                levelDots.forEach((dot, index) => {
+                    if (index === missionIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Обновить прогресс
+            function updateProgress() {
+                const progress = (score / missions.length) * 100;
+                progressFill.style.width = `${progress}%`;
+                progressPercent.textContent = `${Math.round(progress)}%`;
+            }
+            
+            // Звуковые эффекты
+            function playSuccessSound() {
+                // В реальном приложении здесь был бы код для воспроизведения звука
+                console.log('Воспроизведение звука успеха');
+            }
+            
+            function playErrorSound() {
+                // В реальном приложении здесь был бы код для воспроизведения звука ошибки
+                console.log('Воспроизведение звука ошибки');
+            }
+            
+            function playVictorySound() {
+                // В реальном приложении здесь был бы код для воспроизведения победной музыки
+                console.log('Воспроизведение победной музыки');
+            }
+            
+            // Обработчики событий
+            checkBtn.addEventListener('click', checkAnswer);
+            nextBtn.addEventListener('click', nextMission);
+            restartBtn.addEventListener('click', restartGame);
+            
+            // Запуск игры
+            initGame();
+        });
+    </script>
+</body>
+</html>
